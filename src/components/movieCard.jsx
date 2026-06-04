@@ -5,8 +5,11 @@ const MovieCard = ({ movieDetails, isFavorite, onFavoriteClick }) => {
     const title = movieDetails?.title || 'Movie Name';
     const overview = movieDetails?.overview || 'No description available.';
     const url = movieDetails?.url || null;
-    const year = movieDetails?.year || "N/A";
-    const rating = movieDetails?.vote_average ? movieDetails.vote_average.toFixed(1) : "N/A";
+    const year = movieDetails?.release_date ? movieDetails.release_date.split('-')[0] : "N/A";
+    const rating = movieDetails?.rating ? movieDetails.rating.toFixed(1): "N/A";
+    const voteCount = movieDetails?.vote_count || 0;
+
+    console.log("Rendering MovieCard.jsx for:","title", title,"overview", overview,"url", url, "year", year, "rating", rating, "voteCount"  , voteCount);
 
     return (
         <div className='movie-card detail-mode'>
@@ -33,12 +36,12 @@ const MovieCard = ({ movieDetails, isFavorite, onFavoriteClick }) => {
                 </div>
                 
                 <div className="movie-stats">
-                    <span className="rating-badge">⭐ {rating}</span>
+                    <span className="rating-badge">⭐ {rating} 👤 {voteCount}</span>
                 </div>
 
                 <p className="movie-description">
                     {overview.length > 150 
-                        ? `${overview.substring(0, 150)}...` 
+                        ? `${overview.substring(0, 199)}...` 
                         : overview}
                 </p>
             </div>

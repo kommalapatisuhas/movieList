@@ -4,6 +4,7 @@ const TOKEN = import.meta.env.VITE_TMDB_ACCESS_TOKEN;
 const TMDB_BASE_URL = "https://api.themoviedb.org/3";
 
 async function fetchData(page = 1, generalId = '') {
+  // req tmdb for home page mvie list
   try {
     const response = await axios.get(`${TMDB_BASE_URL}/discover/movie`,{
         headers:{
@@ -28,6 +29,7 @@ async function fetchData(page = 1, generalId = '') {
 
 
 const fetchMovieById = async (movieId) => {
+  //req tmdb, search mvie by id
     try{
         const response = await axios.get(`${TMDB_BASE_URL}/movie/${movieId}`,{ 
                             headers:{
@@ -47,6 +49,7 @@ const fetchMovieById = async (movieId) => {
 
 
 const askGeminiVanilla = async (prompt) => {
+  // req 2 gemini, gives list of similar to liked movies 
   const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${import.meta.env.VITE_GTOKEN}`;
 
   const response = await fetch(url, {
@@ -64,6 +67,7 @@ const askGeminiVanilla = async (prompt) => {
 };
 
 const searchMovieByTitle = async (title, year) => {
+  // req tmdb. endpoint for selecting 1 movie by name
   try {
     const response = await axios.get(`${TMDB_BASE_URL}/search/movie`, {
       headers: {
@@ -85,4 +89,20 @@ const searchMovieByTitle = async (title, year) => {
   }
 };
 
-export { TMDB_BASE_URL, fetchData,askGeminiVanilla, searchMovieByTitle, fetchMovieById };
+const getMoodListFromLance = async (mood) => {
+  try{
+    const response = await axios.get('http://127.0.0.1:8000/mood', 
+    {
+      params:{
+        query: mood
+      }
+    })
+    return response.data;  
+  }
+  catch(error){
+    console.error("Error fetching from LanceDB backend:", error.response?.data || error.message);
+    throw error;
+  }
+}
+
+export { TMDB_BASE_URL, fetchData,askGeminiVanilla, searchMovieByTitle, fetchMovieById, getMoodListFromLance};
